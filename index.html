@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ซองผนึก — 4 ชั้น</title>
+
+<!-- ใบกำกับซอง (envelope manifest) ปิดผนึกไว้กับหัวจดหมาย -->
+<meta name="x-envelope-manifest" content="MDE5ZjllY2Q4">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@400;600;700&family=IBM+Plex+Sans+Thai:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --lacquer:#6E1119;
+  --lacquer-lit:#98202A;
+  --gold:#C9A227;
+  --rice:#EFE3C8;
+  --ink:#1A1113;
+
+  /* ผงสีที่ใช้ผสมกระดาษ — ค่าฐานสิบหก อ่านตามลำดับที่โรงพิมพ์บันทึกไว้ */
+  --paper-grain: 356164613937656537;
+
+  --stage-gap:clamp(18px,4vw,34px);
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  background:
+    radial-gradient(120% 80% at 50% -10%, #F7EFDC 0%, var(--rice) 55%, #E2D2B4 100%);
+  color:var(--ink);
+  font-family:"IBM Plex Sans Thai","Bai Jamjuree",system-ui,sans-serif;
+  font-size:16px;line-height:1.7;
+  padding:clamp(20px,5vw,64px) clamp(16px,5vw,32px) 80px;
+}
+.wrap{max-width:760px;margin:0 auto}
+
+/* ---------- หัวเรื่อง ---------- */
+.eyebrow{
+  font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.28em;
+  text-transform:uppercase;color:var(--lacquer);opacity:.75;margin:0 0 14px;
+}
+h1{
+  font-family:"Bai Jamjuree",sans-serif;font-weight:700;
+  font-size:clamp(34px,8vw,64px);line-height:.98;margin:0 0 8px;
+  color:var(--lacquer);letter-spacing:-.01em;
+}
+h1 span{display:block;color:var(--ink);font-weight:400;font-size:.42em;letter-spacing:.02em;margin-top:12px}
+.lede{max-width:52ch;margin:22px 0 0;color:#4A3A33}
+.rule{height:2px;background:linear-gradient(90deg,var(--lacquer) 0%,var(--gold) 45%,transparent 100%);margin:38px 0 var(--stage-gap)}
+
+/* ---------- การ์ดแต่ละชั้น ---------- */
+.stage{
+  position:relative;background:var(--lacquer);color:#F6E9D2;
+  border-radius:2px 14px 2px 14px;
+  padding:26px clamp(18px,4vw,30px) 28px;
+  margin-bottom:var(--stage-gap);
+  box-shadow:0 1px 0 var(--gold), 0 14px 28px -18px rgba(50,8,12,.7);
+}
+.stage::before{
+  content:attr(data-seq);
+  position:absolute;top:-1px;right:16px;
+  font-family:"Bai Jamjuree",sans-serif;font-weight:700;
+  font-size:56px;line-height:1;color:rgba(201,162,39,.22);
+}
+.stage h2{
+  font-family:"Bai Jamjuree",sans-serif;font-weight:600;font-size:20px;
+  margin:0 0 4px;color:var(--gold);
+}
+.chars{
+  font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.18em;
+  text-transform:uppercase;color:rgba(246,233,210,.55);margin:0 0 16px;
+}
+.stage p{margin:0 0 12px;color:rgba(246,233,210,.92)}
+.stage p:last-child{margin-bottom:0}
+.stage b{color:var(--gold);font-weight:500}
+code{
+  font-family:"IBM Plex Mono",monospace;font-size:.88em;
+  background:rgba(0,0,0,.28);padding:2px 6px;border-radius:3px;
+  color:#F0DFAE;word-break:break-all;
+}
+
+/* ---------- ตราผนึก (signature) ---------- */
+.sealbox{display:flex;justify-content:center;margin:calc(var(--stage-gap) + 6px) 0 26px}
+#seal{width:132px;height:132px;transition:transform .5s cubic-bezier(.34,1.56,.64,1)}
+#seal .crack{opacity:0;transition:opacity .4s .25s}
+#seal.open{transform:rotate(-9deg) scale(1.04)}
+#seal.open .crack{opacity:1}
+#seal.bad{animation:shake .4s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+
+/* ---------- ช่องกรอก ---------- */
+.panel{
+  border:1.5px solid rgba(110,17,25,.35);border-radius:2px 14px 2px 14px;
+  padding:24px clamp(18px,4vw,26px);background:rgba(255,252,244,.7);
+}
+label{display:block;font-family:"IBM Plex Mono",monospace;font-size:11px;
+  letter-spacing:.2em;text-transform:uppercase;color:var(--lacquer);margin-bottom:10px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+input{
+  flex:1 1 260px;min-width:0;font-family:"IBM Plex Mono",monospace;font-size:15px;
+  padding:13px 14px;border:1.5px solid rgba(26,17,19,.3);border-radius:2px;
+  background:#FFFDF7;color:var(--ink);
+}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button{
+  font-family:"Bai Jamjuree",sans-serif;font-weight:600;font-size:15px;
+  padding:13px 26px;border:0;border-radius:2px;cursor:pointer;
+  background:var(--lacquer);color:var(--rice);
+}
+button:hover{background:var(--lacquer-lit)}
+#msg{margin:16px 0 0;font-size:14.5px;min-height:1.7em}
+#msg.err{color:#9B2226}
+#msg.ok{color:#2F6B3A;font-weight:500}
+#prize{display:none;margin-top:18px;padding-top:18px;border-top:1.5px dashed rgba(110,17,25,.4)}
+#prize a{
+  display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:14px;
+  color:var(--lacquer);word-break:break-all;
+}
+footer{
+  margin-top:44px;font-family:"IBM Plex Mono",monospace;font-size:11px;
+  letter-spacing:.14em;text-transform:uppercase;color:rgba(26,17,19,.45);
+  display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <p class="eyebrow">ctf · truemoney vault · 4 stages</p>
+  <h1>ซองผนึก<span>ข้างในมีเงินจริง คนแรกที่แกะได้เอาไป</span></h1>
+
+  <p class="lede">
+    รหัสซองถูกหักเป็น <b>4 ท่อน</b> ซ่อนไว้ในหน้านี้ด้วยวิธีต่างกัน
+    ทุกท่อนอยู่ในไฟล์นี้จริง ไม่มีที่อื่น ไม่ต้องต่อเน็ตไปหาอะไรเพิ่ม
+    ต่อครบ 4 ท่อนเรียงตามลำดับจะได้สตริงยาว <b>35 ตัวอักษร</b>
+    เอาไปกรอกท้ายหน้า ถูกแล้วตราผนึกจะแตกเอง
+  </p>
+  <p class="lede" style="margin-top:10px">
+    เครื่องมือที่ต้องใช้: <code>Ctrl+U</code> (ดูซอร์ส), <code>F12</code> (DevTools), และหัวตัวเอง
+  </p>
+
+  <div class="rule"></div>
+
+  <section class="stage" data-seq="01">
+    <h2>ชั้นที่ 1 — ใบกำกับซอง</h2>
+    <p class="chars">fragment length · 9</p>
+    <p>ซองทุกใบมีใบกำกับติดอยู่ที่ <b>หัวจดหมาย</b> ไม่ใช่ในเนื้อ</p>
+    <p>เสมียนที่จดมันไม่ยอมใช้ตัวเลข เขาใช้ตัวอักษรทั้ง <b>64 ตัว</b> ในบัญชีของเขา แล้วปิดท้ายด้วยการเติมช่องว่างให้ครบสี่</p>
+  </section>
+
+  <section class="stage" data-seq="02">
+    <h2>ชั้นที่ 2 — ผงสีในกระดาษ</h2>
+    <p class="chars">fragment length · 9</p>
+    <p>กระดาษสีนี้ผสมขึ้นเอง สูตรผงสีถูกจดไว้ในบัญชีสีของหน้านี้ ปนอยู่กับค่าสีจริง</p>
+    <p>โรงพิมพ์จดตัวเลขเป็น <b>ฐานสิบหก</b> คู่ต่อคู่ และ — อย่างที่โรงพิมพ์ทุกเจ้าทำ — <b>จดจากท้ายแถวมาหน้าแถว</b></p>
+  </section>
+
+  <section class="stage" data-seq="03">
+    <h2>ชั้นที่ 3 — เมล็ดที่ถูกกลบ</h2>
+    <p class="chars">fragment length · 9</p>
+    <p>ลายน้ำบนซองถูกสุ่มจาก seed ชุดหนึ่งในสคริปต์ท้ายไฟล์ แต่ seed นั้นถูก <b>กลบทับทีละไบต์</b></p>
+    <p>กุญแจที่ใช้กลบ ไม่ได้ซ่อนไกล — มันนอนอยู่ <b>บรรทัดถัดจาก seed</b> เพียงแต่ถูกเขียนเป็นผลลัพธ์ ไม่ใช่ตัวเลขตรง ๆ</p>
+  </section>
+
+  <section class="stage" data-seq="04">
+    <h2>ชั้นที่ 4 — ระยะฝีเข็ม</h2>
+    <p class="chars">fragment length · 8</p>
+    <p>ท่อนสุดท้ายถูกเย็บเป็นตัวเลขระยะห่าง อยู่ในสคริปต์เดียวกัน</p>
+    <p>ช่างเย็บถนัดมือซ้าย เลยเย็บ <b>ย้อนจากท้ายมาหน้า</b> และเข็มของเขาสั้นกว่ามาตรฐาน <b>7 ก้าว</b> ทุกฝีเข็ม</p>
+  </section>
+
+  <div class="sealbox">
+    <svg id="seal" viewBox="0 0 120 120" role="img" aria-label="ตราผนึกซอง">
+      <circle cx="60" cy="60" r="46" fill="#8E1A22"/>
+      <circle cx="60" cy="60" r="46" fill="none" stroke="#C9A227" stroke-width="2"/>
+      <circle cx="60" cy="60" r="36" fill="none" stroke="#C9A227" stroke-width="1" stroke-dasharray="3 4"/>
+      <text x="60" y="70" text-anchor="middle" font-family="Bai Jamjuree, sans-serif"
+            font-size="30" font-weight="700" fill="#EFD9A0">封</text>
+      <g class="crack" stroke="#EFE3C8" stroke-width="3" stroke-linecap="round">
+        <path d="M60 14 L52 44 L68 62 L54 82 L62 106"/>
+        <path d="M52 44 L28 52"/><path d="M68 62 L94 56"/>
+      </g>
+    </svg>
+  </div>
+
+  <div class="panel">
+    <label for="key">กรอกรหัส 35 ตัวอักษร</label>
+    <div class="row">
+      <input id="key" placeholder="FLAG{ ... } หรือกรอกเฉพาะข้างใน" autocomplete="off" spellcheck="false">
+      <button id="go" type="button">แกะซอง</button>
+    </div>
+    <p id="msg">ตราผนึกยังอยู่ครบ</p>
+    <div id="prize">
+      <p style="margin:0 0 8px;font-weight:500">ซองแตกแล้ว — เงินอยู่นี่:</p>
+      <a id="link" href="#" target="_blank" rel="noopener"></a>
+    </div>
+  </div>
+
+  <footer>
+    <span>สร้างด้วย html เดี่ยว ไม่มี backend</span>
+    <span>ตรวจคำตอบด้วย sha-256 ในเครื่องคุณเอง</span>
+  </footer>
+</div>
+
+<script>
+/* ============================================================
+   ลายน้ำ / พารามิเตอร์การพิมพ์
+   ============================================================ */
+var WATERMARK_SEED = [0x53,0x51,0x07,0x03,0x53,0x56,0x03,0x01,0x01];
+var SEED_MASK      = 0x1F ^ 0x28;
+var STITCH_PITCH   = [120,56,106,58,63,108,64,62];
+
+/* ใช้ตกแต่งพื้นหลังเล็กน้อย — ไม่เกี่ยวกับคำตอบ */
+(function(){
+  var t = WATERMARK_SEED.reduce(function(a,b){return a+b;},0) + STITCH_PITCH.length;
+  document.body.style.backgroundPosition = (t % 17) + 'px ' + (t % 23) + 'px';
+})();
+
+/* ============================================================
+   SHA-256 (pure JS) — ใช้ตรวจคำตอบโดยไม่ต้องเก็บคำตอบไว้ในไฟล์
+   ============================================================ */
+function sha256(ascii){
+  function rr(v,a){return (v>>>a)|(v<<(32-a));}
+  var maxWord=Math.pow(2,32),i,j,result='',words=[],
+      asciiBitLength=ascii.length*8,
+      hash=sha256.h=sha256.h||[],k=sha256.k=sha256.k||[],
+      primeCounter=k.length,isComposite={};
+  for(var c=2;primeCounter<64;c++){
+    if(!isComposite[c]){
+      for(i=0;i<313;i+=c) isComposite[i]=c;
+      hash[primeCounter]=(Math.pow(c,0.5)*maxWord)|0;
+      k[primeCounter++]=(Math.pow(c,1/3)*maxWord)|0;
+    }
+  }
+  ascii+='\x80';
+  while(ascii.length%64-56) ascii+='\x00';
+  for(i=0;i<ascii.length;i++){
+    j=ascii.charCodeAt(i);
+    if(j>>8) return;
+    words[i>>2]|=j<<((3-i)%4)*8;
+  }
+  words[words.length]=((asciiBitLength/maxWord)|0);
+  words[words.length]=(asciiBitLength);
+  for(j=0;j<words.length;){
+    var w=words.slice(j,j+=16),oldHash=hash;
+    hash=hash.slice(0,8);
+    for(i=0;i<64;i++){
+      var w15=w[i-15],w2=w[i-2],a=hash[0],e=hash[4];
+      var t1=hash[7]+(rr(e,6)^rr(e,11)^rr(e,25))+((e&hash[5])^((~e)&hash[6]))+k[i]
+        +(w[i]=(i<16)?w[i]:(w[i-16]+(rr(w15,7)^rr(w15,18)^(w15>>>3))+w[i-7]
+        +(rr(w2,17)^rr(w2,19)^(w2>>>10)))|0);
+      var t2=(rr(a,2)^rr(a,13)^rr(a,22))+((a&hash[1])^(a&hash[2])^(hash[1]&hash[2]));
+      hash=[(t1+t2)|0].concat(hash);
+      hash[4]=(hash[4]+t1)|0;
+    }
+    for(i=0;i<8;i++) hash[i]=(hash[i]+oldHash[i])|0;
+  }
+  for(i=0;i<8;i++) for(j=3;j+1;j--){
+    var b=(hash[i]>>(j*8))&255;
+    result+=((b<16)?0:'')+b.toString(16);
+  }
+  return result;
+}
+
+/* ============================================================
+   ประตู
+   ============================================================ */
+var DIGEST = 'dcd08777e0e7d9e2063971d62548ea5a60367734250d5b97800bae8a869c5761';
+var GATE   = 'https://gift.truemoney.com/campaign/?v=';
+
+var $k=document.getElementById('key'), $m=document.getElementById('msg'),
+    $p=document.getElementById('prize'), $l=document.getElementById('link'),
+    $s=document.getElementById('seal');
+
+function clean(s){
+  s=(s||'').trim();
+  var m=s.match(/^FLAG\{(.*)\}$/i);
+  if(m) s=m[1];
+  return s.trim();
+}
+
+function attempt(){
+  var v=clean($k.value);
+  if(!v){ $m.className='err'; $m.textContent='ยังไม่ได้กรอกอะไรเลย'; return; }
+  if(v.length!==35){
+    $m.className='err';
+    $m.textContent='ยาว '+v.length+' ตัว — ต้องได้ 35 ตัว (9+9+9+8) ยังต่อไม่ครบ';
+    $s.classList.remove('open'); $s.classList.remove('bad');
+    void $s.offsetWidth; $s.classList.add('bad');
+    return;
+  }
+  if(sha256(v)===DIGEST){
+    $m.className='ok'; $m.textContent='ตราผนึกแตก · ทั้ง 4 ชั้นถูกต้อง';
+    $s.classList.remove('bad'); $s.classList.add('open');
+    $l.href=GATE+v; $l.textContent=GATE+v; $p.style.display='block';
+  }else{
+    $m.className='err';
+    $m.textContent='ยาวครบแต่ไม่ตรง · มีชั้นที่ถอดผิด ลองไล่กลับตั้งแต่ชั้น 1';
+    $p.style.display='none'; $s.classList.remove('open','bad');
+    void $s.offsetWidth; $s.classList.add('bad');
+  }
+}
+
+document.getElementById('go').addEventListener('click',attempt);
+$k.addEventListener('keydown',function(e){ if(e.key==='Enter') attempt(); });
+
+console.log('%c封  ซองผนึก · 4 ชั้น','color:#C9A227;background:#6E1119;padding:6px 14px;font-size:16px');
+console.log('%cห้องนี้ไม่มีคำตอบวางไว้ให้ มีแต่ชิ้นส่วน','color:#6E1119');
+</script>
+</body>
+</html>
